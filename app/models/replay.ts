@@ -32,10 +32,10 @@ export default class Replay extends BaseModel {
       return JSON.stringify(value)
     }
   })
-  declare tags: any
+  declare tags: string[]
 
   @column()
-  declare user: any
+  declare user: string[]
 
 
   @column()
@@ -52,6 +52,7 @@ export default class Replay extends BaseModel {
 
   @column()
   declare device: any
+  
   @column()
   declare ota_updates: any
 
