@@ -7,6 +7,7 @@
 |
 */
 
+import ReplaysController from '#controllers/replays_controller'
 import router from '@adonisjs/core/services/router'
 router.on('/').renderInertia('home')
-
+router.get('/replays', [ReplaysController, 'index'])
