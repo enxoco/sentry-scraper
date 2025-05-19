@@ -135,7 +135,7 @@ function parseSentryLinkHeader(header:string): SentryPagination {
     }, {} as Record<string, any>)
   }
 
-  function buildPaginationLinks(meta) {
+  function buildPaginationLinks(meta: { previousPageUrl: string, lastPage: number; currentPage: number; nextPageUrl: string}) {
   const links = []
 
   // Previous
