@@ -1,0 +1,16 @@
+  name: sentry
+  services:
+    scraper:
+      build:
+        context: .
+        target: dev-deps
+      env_file: .env.develop
+      volumes:
+        - ./:/app
+        - node_modules:/app/node_modules
+      command: node ace serve --watch
+      depends_on:
+        db:
+          condition: service_healthy
+  volumes:
+    node_modules: {}

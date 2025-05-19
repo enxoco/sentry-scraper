@@ -5,12 +5,13 @@ FROM node:20.12.2-alpine3.18 AS base
 FROM base AS deps
 WORKDIR /app
 ADD package.json package-lock.json ./
-RUN npm ci
 
-FROM base AS dev-deps
+FROM node:22 AS dev-deps
 WORKDIR /app
 ADD package.json package-lock.json ./
+ENV NODE_ENV=development
 RUN npm ci
+EXPOSE 3333
 
 # Production only deps stage
 FROM base AS production-deps
