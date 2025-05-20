@@ -13,8 +13,11 @@ services:
       - traefik
   scraper:
     labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=sentry_traefik"
       - "traefik.http.routers.scraper.rule=Host(`sentry.docker.localhost`)"
       - "traefik.http.services.scraper.loadbalancer.server.port=3333"
+      - "traefik.http.routers.scraper.entrypoints=http"
       - "traefik.http.routers.scraper.service=scraper"
     networks:
       - traefik
@@ -35,9 +38,13 @@ services:
   grafana:
     image: grafana/grafana:latest
     labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=sentry_traefik"
       - "traefik.http.routers.grafana.rule=Host(`grafana.docker.localhost`)"
+      - "traefik.http.routers.grafana.entrypoints=http"
       - "traefik.http.services.grafana.loadbalancer.server.port=3000"
       - "traefik.http.routers.grafana.service=grafana"
+
     networks:
       - traefik
       - database
