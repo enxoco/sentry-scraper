@@ -13,4 +13,4 @@ router.on('/').renderInertia('home')
 router.get('/replays', [ReplaysController, 'index'])
 router.get('/list', [ReplaysController, 'list'
 ])
-router.get('/search', [ReplaysController, 'search'])
+router.get('/stats', [ReplaysController, 'stats'])
