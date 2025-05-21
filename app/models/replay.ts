@@ -37,6 +37,7 @@ export default class Replay extends BaseModel {
                 replays
               WHERE
                 finished_at >= NOW() - INTERVAL '30 days'
+                AND "user" ->> 'display_name' LIKE '%@%'
               GROUP BY
                 "user" ->> 'display_name'
             ) u
@@ -55,10 +56,9 @@ export default class Replay extends BaseModel {
             ORDER BY
               u.total_time_seconds DESC;`
           )
-            const updatedVersion = await redis.incr('replay:stats:latest_version')
+            const updatedVersion = await redis.incr('replays:stats:latest_version')
             results.version = updatedVersion
             results.updatedAt = Date.now()
-            await redis.set(`replays:stats:latest_version`, updatedVersion)
             await redis.set(`replays:stats:version:${updatedVersion}:results`, JSON.stringify(results))
             return results
   }

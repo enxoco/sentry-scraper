@@ -1,16 +1,14 @@
 ---
-name: sentry
 services:
   scraper:
     build:
       context: .
-      target: dev-deps
+      target: develop
     env_file: .env.develop
     volumes:
       - ./:/app
       - node_modules:/app/node_modules
-    command: /bin/bash -c "echo 'hello' && node ace migration:run --force && node ace serve --watch"
-
+    command: /bin/sh -c "node ace migration:run --force && node ace serve --watch"
     depends_on:
       db:
         condition: service_healthy
