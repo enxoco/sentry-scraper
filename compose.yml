@@ -13,12 +13,12 @@ services:
       - traefik
   scraper:
     labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=sentry_traefik"
-      - "traefik.http.routers.scraper.rule=Host(`sentry.docker.localhost`)"
-      - "traefik.http.services.scraper.loadbalancer.server.port=3333"
-      - "traefik.http.routers.scraper.entrypoints=http"
-      - "traefik.http.routers.scraper.service=scraper"
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=sentry_traefik'
+      - 'traefik.http.routers.scraper.rule=Host(`sentry.docker.localhost`)'
+      - 'traefik.http.services.scraper.loadbalancer.server.port=3333'
+      - 'traefik.http.routers.scraper.entrypoints=http'
+      - 'traefik.http.routers.scraper.service=scraper'
     networks:
       - traefik
       - redis
@@ -31,7 +31,7 @@ services:
     environment:
       - POSTGRES_PASSWORD=password
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready", "-d", "postgres"]
+      test: ['CMD-SHELL', 'pg_isready', '-d', 'postgres']
       interval: 5s
       timeout: 60s
       retries: 5
@@ -43,17 +43,21 @@ services:
   grafana:
     image: grafana/grafana:latest
     labels:
-      - "traefik.enable=true"
-      - "traefik.docker.network=sentry_traefik"
-      - "traefik.http.routers.grafana.rule=Host(`grafana.docker.localhost`)"
-      - "traefik.http.routers.grafana.entrypoints=http"
-      - "traefik.http.services.grafana.loadbalancer.server.port=3000"
-      - "traefik.http.routers.grafana.service=grafana"
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=sentry_traefik'
+      - 'traefik.http.routers.grafana.rule=Host(`grafana.docker.localhost`)'
+      - 'traefik.http.routers.grafana.entrypoints=http'
+      - 'traefik.http.services.grafana.loadbalancer.server.port=3000'
+      - 'traefik.http.routers.grafana.service=grafana'
     networks:
       - traefik
       - database
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1"]
+      test:
+        [
+          'CMD-SHELL',
+          'wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1',
+        ]
       interval: 10s
       timeout: 30s
       retries: 5

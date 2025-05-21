@@ -1,12 +1,11 @@
-
 export interface SentryPagination {
-  previous: string;
-  hasPreviousResults: boolean;
-  hasNextResults: boolean;
+  previous: string
+  hasPreviousResults: boolean
+  hasNextResults: boolean
   next: string
 }
 export function parseSentryLinkHeader(header: string): SentryPagination {
-  const links = header.split(',').map(part => part.trim())
+  const links = header.split(',').map((part) => part.trim())
 
   let result = {} as SentryPagination
   for (const link of links) {
