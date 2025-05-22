@@ -76,7 +76,10 @@ export default class ReplaysController {
     } else if (start && end) {
       queryString = `?start=${start}&end=${end}`
     }
-    await fetchBatch(`https://sentry.io/api/0/organizations/${SENTRY_ORG}/replays/${queryString}`)
+    const queryFilter = env.get('QUERY_FILTER')
+    await fetchBatch(
+      `https://sentry.io/api/0/organizations/${SENTRY_ORG}/replays/${queryString}&field=id&field=user&field=duration&field=started_at&field=finished_at&query=${encodeURIComponent(queryFilter)}`
+    )
 
     let queryResults = await Replay.updateReplayStats()
 
