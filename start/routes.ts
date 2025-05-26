@@ -11,5 +11,4 @@ import ReplaysController from '#controllers/replays_controller'
 import router from '@adonisjs/core/services/router'
 router.get('/', [ReplaysController, 'home'])
 router.get('/replays', [ReplaysController, 'index'])
-router.get('/list', [ReplaysController, 'list'])
 router.get('/stats', [ReplaysController, 'stats'])
