@@ -34,7 +34,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   PG_USER: Env.schema.string(),
   PG_PASSWORD: Env.schema.string(),
 
-  WEBHOOK_URL: Env.schema.string(),
+  WEBHOOK_URL: Env.schema.string.optional(),
 
   QUERY_FILTER: Env.schema.string(),
 })
